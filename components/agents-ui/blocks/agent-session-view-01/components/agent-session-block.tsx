@@ -240,7 +240,7 @@ export function AgentSessionView_01({
         )}
         <div className="bg-background relative mx-auto max-w-2xl pb-3 @md/agent-session-block:pb-12">
           <AgentControlBar
-            variant="livekit"
+            variant="rounded"
             controls={finalControls}
             isChatOpen={isChatOpen}
             isConnected={session.isConnected}

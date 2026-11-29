@@ -18,7 +18,7 @@ export interface StartAudioButtonProps extends ComponentProps<'button'> {
    */
   variant?: 'default' | 'destructive' | 'outline' | 'secondary' | 'ghost' | 'link';
   /**
-   * The LiveKit room instance. If not provided, uses the room from context.
+   * The session room instance. If not provided, uses the room from context.
    */
   room?: Room;
   /**

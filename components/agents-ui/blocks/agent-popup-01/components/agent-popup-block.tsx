@@ -33,7 +33,7 @@ export interface AgentPopupProps {
   logo?: string;
   /** @default 'Agent' */
   agentName?: string;
-  /** Where to fetch a LiveKit session token from. See `useSession`'s `tokenSource` argument. */
+  /** Where to fetch a session token from. See `useSession`'s `tokenSource` argument. */
   tokenSource: TokenSourceConfigurable | TokenSourceFixed;
   /**
    * Theme mode forwarded to the aura visualizer (`audioVisualizer.type === 'aura'`) so the
