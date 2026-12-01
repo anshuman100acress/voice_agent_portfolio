@@ -60,6 +60,8 @@ export interface AgentChatTranscriptProps
    * @defaultValue []
    */
   messages?: ReceivedMessage[];
+  /** Sources retrieved for the latest portfolio lookup. */
+  sources?: string[];
   /**
    * Additional CSS class names to apply to the conversation container.
    */
@@ -112,6 +114,7 @@ export function AgentChatTranscript({
   spacerClassName,
   agentState,
   messages = [],
+  sources = [],
   className,
   ...props
 }: AgentChatTranscriptProps) {
@@ -167,6 +170,19 @@ export function AgentChatTranscript({
                 </MessageScrollerItem>
               );
             })}
+
+            {sources.length > 0 && (
+              <MessageScrollerItem>
+                <div className="text-muted-foreground px-3 py-2 text-xs">
+                  <p className="font-medium">Sources from the latest lookup</p>
+                  <ul className="mt-1 list-inside list-disc">
+                    {sources.map((source) => (
+                      <li key={source}>{source}</li>
+                    ))}
+                  </ul>
+                </div>
+              </MessageScrollerItem>
+            )}
 
             {/* Agent is thinking indicator */}
             {agentState === 'thinking' && (

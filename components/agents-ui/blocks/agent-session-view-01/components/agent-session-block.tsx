@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { AnimatePresence, type MotionProps, motion } from 'motion/react';
 import { useAgent, useSessionContext, useSessionMessages } from '@livekit/components-react';
 import { type AgentAudioVisualizerAuraProps } from '@/components/agents-ui/agent-audio-visualizer-aura';
@@ -182,7 +182,29 @@ export function AgentSessionView_01({
   const session = useSessionContext();
   const { messages } = useSessionMessages(session);
   const [isChatOpen, setIsChatOpen] = useState(false);
-  const { state: agentState } = useAgent();
+  const { state: agentState, identity: agentIdentity } = useAgent();
+  const [sources, setSources] = useState<string[]>([]);
+  const { room } = session;
+
+  useEffect(() => {
+    let active = true;
+    const topic = 'portfolio.sources';
+    room.registerTextStreamHandler(topic, async (reader, participant) => {
+      if (!agentIdentity || participant.identity !== agentIdentity) return;
+      try {
+        const data: unknown = JSON.parse(await reader.readAll());
+        if (active && Array.isArray(data) && data.every((entry) => typeof entry === 'string')) {
+          setSources(data);
+        }
+      } catch {
+        // Sources are optional; leave the conversation usable if a stream closes early.
+      }
+    });
+    return () => {
+      active = false;
+      room.unregisterTextStreamHandler(topic);
+    };
+  }, [room, agentIdentity]);
 
   const finalControls = {
     ...DEFAULT_CONTROLS,
@@ -209,6 +231,7 @@ export function AgentSessionView_01({
             <AgentChatTranscript
               agentState={agentState}
               messages={messages}
+              sources={session.isConnected ? sources : []}
               className="mx-auto max-w-2xl **:data-[slot=message-scroller-content]:p-4 **:data-[slot=message-scroller-content]:pt-40! @md/agent-session-block:**:data-[slot=message-scroller-content]:p-6"
             />
           </motion.div>
